@@ -34,4 +34,13 @@ describe("My Token", () => {
       );
     });
   });
+  // 1 MT = 1*10^18
+  describe("Mint", () => {
+    it("should return 1MT balance for signer 0", async () => {
+      const signer0 = signers[0];
+      expect(await myTokenC.balanceOf(signer0)).equal(
+        mintingAmount * 10n ** decimals
+      );
+    });
+  });
 });

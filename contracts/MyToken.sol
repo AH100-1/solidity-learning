@@ -2,6 +2,8 @@
 pragma solidity ^0.8.28;
 
 contract MyToken {
+    event Transfer(address indexed from, address indexed to, uint256 value);
+
     string public name;
     string public symbol;
     uint8 public decimals;
@@ -18,7 +20,12 @@ contract MyToken {
         name = _name;
         symbol = _symbol;
         decimals = _decimals;
-        totalSupply = _amount * 10 ** uint256(decimals);
-        balanceOf[msg.sender] = totalSupply;
+        _mint(_amount * 10 ** uint256(decimals), msg.sender);
+    }
+
+    function _mint(uint256 amount, address to) internal {
+        totalSupply += amount;
+        balanceOf[to] += amount;
+        emit Transfer(address(0), to, amount);
     }
 }
