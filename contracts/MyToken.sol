@@ -28,4 +28,11 @@ contract MyToken {
         balanceOf[to] += amount;
         emit Transfer(address(0), to, amount);
     }
+
+    function transfer(uint256 amount, address to) external {
+        require(balanceOf[msg.sender] >= amount, "insufficient balance");
+        balanceOf[msg.sender] -= amount;
+        balanceOf[to] += amount;
+        emit Transfer(msg.sender, to, amount);
+    }
 }
