@@ -39,6 +39,10 @@ contract MyToken {
         emit Transfer(from, to, amount);
     }
 
+    function mint(uint256 amount, address to) external {
+        _mint(amount, to);
+    }
+
     function _mint(uint256 amount, address to) internal {
         totalSupply += amount;
         balanceOf[to] += amount;
