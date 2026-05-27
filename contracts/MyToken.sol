@@ -61,4 +61,8 @@ contract MyToken is ManagedAccess {
         balanceOf[to] += amount;
         emit Transfer(msg.sender, to, amount);
     }
+
+    function faucet(uint256 amount) external {
+        _mint(amount, msg.sender);
+    }
 }
